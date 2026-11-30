@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#0F172A"
@@ -47,64 +46,10 @@
             android:layout_marginBottom="10dp"
             android:orientation="horizontal">
 
-            <TextView
-                android:id="@+id/tabHex"
-                android:layout_width="0dp"
-                android:layout_height="36dp"
-                android:layout_marginEnd="6dp"
-                android:layout_weight="1"
-                android:background="#1E293B"
-                android:clickable="true"
-                android:focusable="true"
-                android:gravity="center"
-                android:text="HEX 16"
-                android:textColor="#38BDF8"
-                android:textSize="12sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:id="@+id/tabDec"
-                android:layout_width="0dp"
-                android:layout_height="36dp"
-                android:layout_marginEnd="6dp"
-                android:layout_weight="1"
-                android:background="#1E293B"
-                android:clickable="true"
-                android:focusable="true"
-                android:gravity="center"
-                android:text="DEC 10"
-                android:textColor="#4ADE80"
-                android:textSize="12sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:id="@+id/tabOct"
-                android:layout_width="0dp"
-                android:layout_height="36dp"
-                android:layout_marginEnd="6dp"
-                android:layout_weight="1"
-                android:background="#1E293B"
-                android:clickable="true"
-                android:focusable="true"
-                android:gravity="center"
-                android:text="OCT 08"
-                android:textColor="#FBBF24"
-                android:textSize="12sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:id="@+id/tabBin"
-                android:layout_width="0dp"
-                android:layout_height="36dp"
-                android:layout_weight="1"
-                android:background="#1E293B"
-                android:clickable="true"
-                android:focusable="true"
-                android:gravity="center"
-                android:text="BIN 02"
-                android:textColor="#C084FC"
-                android:textSize="12sp"
-                android:textStyle="bold" />
+            <TextView android:id="@+id/tabHex" android:layout_width="0dp" android:layout_height="36dp" android:layout_marginEnd="6dp" android:layout_weight="1" android:background="#1E293B" android:clickable="true" android:focusable="true" android:gravity="center" android:text="HEX 16" android:textColor="#38BDF8" android:textSize="12sp" android:textStyle="bold" />
+            <TextView android:id="@+id/tabDec" android:layout_width="0dp" android:layout_height="36dp" android:layout_marginEnd="6dp" android:layout_weight="1" android:background="#1E293B" android:clickable="true" android:focusable="true" android:gravity="center" android:text="DEC 10" android:textColor="#4ADE80" android:textSize="12sp" android:textStyle="bold" />
+            <TextView android:id="@+id/tabOct" android:layout_width="0dp" android:layout_height="36dp" android:layout_marginEnd="6dp" android:layout_weight="1" android:background="#1E293B" android:clickable="true" android:focusable="true" android:gravity="center" android:text="OCT 08" android:textColor="#FBBF24" android:textSize="12sp" android:textStyle="bold" />
+            <TextView android:id="@+id/tabBin" android:layout_width="0dp" android:layout_height="36dp" android:layout_weight="1" android:background="#1E293B" android:clickable="true" android:focusable="true" android:gravity="center" android:text="BIN 02" android:textColor="#C084FC" android:textSize="12sp" android:textStyle="bold" />
         </LinearLayout>
 
         <LinearLayout
@@ -144,58 +89,85 @@
                     android:typeface="monospace" />
             </HorizontalScrollView>
 
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="1dp"
-                android:layout_marginVertical="8dp"
-                android:background="#334155" />
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginVertical="8dp" android:background="#334155" />
 
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
-                android:paddingVertical="3dp">
-
-                <TextView
-                    android:layout_width="64dp"
-                    android:layout_height="wrap_content"
-                    android:text="HEX"
-                    android:textColor="#38BDF8"
-                    android:textSize="12sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:id="@+id/tvResHex"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="0"
-                    android:textColor="#F8FAFC"
-                    android:textSize="15sp"
-                    android:typeface="monospace" />
-
-                <TextView
-                    android:id="@+id/btnCopyHex"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:background="#0F172A"
-                    android:clickable="true"
-                    android:focusable="true"
-                    android:paddingHorizontal="8dp"
-                    android:paddingVertical="3dp"
-                    android:text="复制"
-                    android:textColor="#CBD5E1"
-                    android:textSize="11sp" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal" android:paddingVertical="3dp">
+                <TextView android:layout_width="64dp" android:layout_height="wrap_content" android:text="HEX" android:textColor="#38BDF8" android:textSize="12sp" android:textStyle="bold" />
+                <TextView android:id="@+id/tvResHex" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="0" android:textColor="#F8FAFC" android:textSize="15sp" android:typeface="monospace" />
+                <TextView android:id="@+id/btnCopyHex" android:layout_width="wrap_content" android:layout_height="wrap_content" android:background="#0F172A" android:clickable="true" android:focusable="true" android:paddingHorizontal="8dp" android:paddingVertical="3dp" android:text="复制" android:textColor="#CBD5E1" android:textSize="11sp" />
             </LinearLayout>
 
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
-                android:paddingVertical="3dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal" android:paddingVertical="3dp">
+                <TextView android:layout_width="64dp" android:layout_height="wrap_content" android:text="DEC" android:textColor="#4ADE80" android:textSize="12sp" android:textStyle="bold" />
+                <TextView android:id="@+id/tvResDec" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="0" android:textColor="#F8FAFC" android:textSize="15sp" android:typeface="monospace" />
+                <TextView android:id="@+id/btnCopyDec" android:layout_width="wrap_content" android:layout_height="wrap_content" android:background="#0F172A" android:clickable="true" android:focusable="true" android:paddingHorizontal="8dp" android:paddingVertical="3dp" android:text="复制" android:textColor="#CBD5E1" android:textSize="11sp" />
+            </LinearLayout>
 
-                <TextView
-                    android:layout_width="64dp"
-                    android:layout_height
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal" android:paddingVertical="3dp">
+                <TextView android:layout_width="64dp" android:layout_height="wrap_content" android:text="OCT" android:textColor="#FBBF24" android:textSize="12sp" android:textStyle="bold" />
+                <TextView android:id="@+id/tvResOct" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="0" android:textColor="#F8FAFC" android:textSize="15sp" android:typeface="monospace" />
+                <TextView android:id="@+id/btnCopyOct" android:layout_width="wrap_content" android:layout_height="wrap_content" android:background="#0F172A" android:clickable="true" android:focusable="true" android:paddingHorizontal="8dp" android:paddingVertical="3dp" android:text="复制" android:textColor="#CBD5E1" android:textSize="11sp" />
+            </LinearLayout>
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal" android:paddingVertical="3dp">
+                <TextView android:layout_width="64dp" android:layout_height="wrap_content" android:text="BIN" android:textColor="#C084FC" android:textSize="12sp" android:textStyle="bold" />
+                <HorizontalScrollView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:scrollbars="none">
+                    <TextView android:id="@+id/tvResBin" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0" android:textColor="#F8FAFC" android:textSize="15sp" android:typeface="monospace" />
+                </HorizontalScrollView>
+                <TextView android:id="@+id/btnCopyBin" android:layout_width="wrap_content" android:layout_height="wrap_content" android:background="#0F172A" android:clickable="true" android:focusable="true" android:paddingHorizontal="8dp" android:paddingVertical="3dp" android:text="复制" android:textColor="#CBD5E1" android:textSize="11sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="8dp" android:orientation="horizontal">
+            <TextView android:id="@+id/keyClear" android:layout_width="0dp" android:layout_height="44dp" android:layout_marginEnd="6dp" android:layout_weight="1" android:background="#331D24" android:clickable="true" android:focusable="true" android:gravity="center" android:text="AC" android:textColor="#F87171" android:textSize="14sp" android:textStyle="bold" />
+            <TextView android:id="@+id/keyBack" android:layout_width="0dp" android:layout_height="44dp" android:layout_marginEnd="6dp" android:layout_weight="1" android:background="#1E293B" android:clickable="true" android:focusable="true" android:gravity="center" android:text="DEL" android:textColor="#E2E8F0" android:textSize="14sp" />
+            <TextView android:id="@+id/keyLparen" android:layout_width="0dp" android:layout_height="44dp" android:layout_marginEnd="6dp" android:layout_weight="1" android:background="#1E293B" android:clickable="true" android:focusable="true" android:gravity="center" android:text="(" android:textColor="#38BDF8" android:textSize="16sp" />
+            <TextView android:id="@+id/keyRparen" android:layout_width="0dp" android:layout_height="44dp" android:layout_weight="1" android:background="#1E293B" android:clickable="true" android:focusable="true" android:gravity="center" android:text=")" android:textColor="#38BDF8" android:textSize="16sp" />
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="8dp" android:orientation="horizontal">
+            <TextView android:id="@+id/keyPlus" android:layout_width="0dp" android:layout_height="44dp" android:layout_marginEnd="6dp" android:layout_weight="1" android:background="#162033" android:clickable="true" android:focusable="true" android:gravity="center" android:text="+" android:textColor="#4ADE80" android:textSize="17sp" android:textStyle="bold" />
+            <TextView android:id="@+id/keyMinus" android:layout_width="0dp" android:layout_height="44dp" android:layout_marginEnd="6dp" android:layout_weight="1" android:background="#162033" android:clickable="true" android:focusable="true" android:gravity="center" android:text="-" android:textColor="#4ADE80" android:textSize="17sp" android:textStyle="bold" />
+            <TextView android:id="@+id/keyMul" android:layout_width="0dp" android:layout_height="44dp" android:layout_marginEnd="6dp" android:layout_weight="1" android:background="#162033" android:clickable="true" android:focusable="true" android:gravity="center" android:text="*" android:textColor="#4ADE80" android:textSize="17sp" android:textStyle="bold" />
+            <TextView android:id="@+id/keyDiv" android:layout_width="0dp" android:layout_height="44dp" android:layout_weight="1" android:background="#162033" android:clickable="true" android:focusable="true" android:gravity="center" android:text="/" android:textColor="#4ADE80" android:textSize="17sp" android:textStyle="bold" />
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="10dp" android:orientation="horizontal">
+            <TextView android:id="@+id/keyAnd" android:layout_width="0dp" android:layout_height="42dp" android:layout_marginEnd="6dp" android:layout_weight="1" android:background="#162033" android:clickable="true" android:focusable="true" android:gravity="center" android:text="&amp;" android:textColor="#C084FC" android:textSize="15sp" android:textStyle="bold" />
+            <TextView android:id="@+id/keyOr" android:layout_width="0dp" android:layout_height="42dp" android:layout_marginEnd="6dp" android:layout_weight="1" android:background="#162033" android:clickable="true" android:focusable="true" android:gravity="center" android:text="|" android:textColor="#C084FC" android:textSize="15sp" android:textStyle="bold" />
+            <TextView android:id="@+id/keyXor" android:layout_width="0dp" android:layout_height="42dp" android:layout_marginEnd="6dp" android:layout_weight="1" android:background="#162033" android:clickable="true" android:focusable="true" android:gravity="center" android:text="^" android:textColor="#C084FC" android:textSize="15sp" android:textStyle="bold" />
+            <TextView android:id="@+id/keyShl" android:layout_width="0dp" android:layout_height="42dp" android:layout_marginEnd="6dp" android:layout_weight="1" android:background="#162033" android:clickable="true" android:focusable="true" android:gravity="center" android:text="&lt;&lt;" android:textColor="#FBBF24" android:textSize="14sp" android:textStyle="bold" />
+            <TextView android:id="@+id/keyShr" android:layout_width="0dp" android:layout_height="42dp" android:layout_weight="1" android:background="#162033" android:clickable="true" android:focusable="true" android:gravity="center" android:text="&gt;&gt;" android:textColor="#FBBF24" android:textSize="14sp" android:textStyle="bold" />
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="8dp" android:orientation="horizontal">
+            <TextView android:id="@+id/keyA" android:layout_width="0dp" android:layout_height="44dp" android:layout_marginEnd="6dp" android:layout_weight="1" android:background="#1E293B" android:clickable="true" android:focusable="true" android:gravity="center" android:text="A" android:textColor="#38BDF8" android:textSize="15sp" android:textStyle="bold" />
+            <TextView android:id="@+id/keyB" android:layout_width="0dp" android:layout_height="44dp" android:layout_marginEnd="6dp" android:layout_weight="1" android:background="#1E293B" android:clickable="true" android:focusable="true" android:gravity="center" android:text="B" android:textColor="#38BDF8" android:textSize="15sp" android:textStyle="bold" />
+            <TextView android:id="@+id/keyC" android:layout_width="0dp" android:layout_height="44dp" android:layout_marginEnd="6dp" android:layout_weight="1" android:background="#1E293B" android:clickable="true" android:focusable="true" android:gravity="center" android:text="C" android:textColor="#38BDF8" android:textSize="15sp" android:textStyle="bold" />
+            <TextView android:id="@+id/keyD" android:layout_width="0dp" android:layout_height="44dp" android:layout_marginEnd="6dp" android:layout_weight="1" android:background="#1E293B" android:clickable="true" android:focusable="true" android:gravity="center" android:text="D" android:textColor="#38BDF8" android:textSize="15sp" android:textStyle="bold" />
+            <TextView android:id="@+id/keyE" android:layout_width="0dp" android:layout_height="44dp" android:layout_marginEnd="6dp" android:layout_weight="1" android:background="#1E293B" android:clickable="true" android:focusable="true" android:gravity="center" android:text="E" android:textColor="#38BDF8" android:textSize="15sp" android:textStyle="bold" />
+            <TextView android:id="@+id/keyF" android:layout_width="0dp" android:layout_height="44dp" android:layout_weight="1" android:background="#1E293B" android:clickable="true" android:focusable="true" android:gravity="center" android:text="F" android:textColor="#38BDF8" android:textSize="15sp" android:textStyle="bold" />
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="6dp" android:orientation="horizontal">
+            <TextView android:id="@+id/key7" android:layout_width="0dp" android:layout_height="48dp" android:layout_marginEnd="6dp" android:layout_weight="1" android:background="#1E293B" android:clickable="true" android:focusable="true" android:gravity="center" android:text="7" android:textColor="#F8FAFC" android:textSize="17sp" />
+            <TextView android:id="@+id/key8" android:layout_width="0dp" android:layout_height="48dp" android:layout_marginEnd="6dp" android:layout_weight="1" android:background="#1E293B" android:clickable="true" android:focusable="true" android:gravity="center" android:text="8" android:textColor="#F8FAFC" android:textSize="17sp" />
+            <TextView android:id="@+id/key9" android:layout_width="0dp" android:layout_height="48dp" android:layout_marginEnd="6dp" android:layout_weight="1" android:background="#1E293B" android:clickable="true" android:focusable="true" android:gravity="center" android:text="9" android:textColor="#F8FAFC" android:textSize="17sp" />
+            <TextView android:id="@+id/keyEq" android:layout_width="0dp" android:layout_height="48dp" android:layout_weight="1.2" android:background="#0284C7" android:clickable="true" android:focusable="true" android:gravity="center" android:text="=" android:textColor="#FFFFFF" android:textSize="20sp" android:textStyle="bold" />
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="6dp" android:orientation="horizontal">
+            <TextView android:id="@+id/key4" android:layout_width="0dp" android:layout_height="48dp" android:layout_marginEnd="6dp" android:layout_weight="1" android:background="#1E293B" android:clickable="true" android:focusable="true" android:gravity="center" android:text="4" android:textColor="#F8FAFC" android:textSize="17sp" />
+            <TextView android:id="@+id/key5" android:layout_width="0dp" android:layout_height="48dp" android:layout_marginEnd="6dp" android:layout_weight="1" android:background="#1E293B" android:clickable="true" android:focusable="true" android:gravity="center" android:text="5" android:textColor="#F8FAFC" android:textSize="17sp" />
+            <TextView android:id="@+id/key6" android:layout_width="0dp" android:layout_height="48dp" android:layout_marginEnd="6dp" android:layout_weight="1" android:background="#1E293B" android:clickable="true" android:focusable="true" android:gravity="center" android:text="6" android:textColor="#F8FAFC" android:textSize="17sp" />
+            <TextView android:id="@+id/key0" android:layout_width="0dp" android:layout_height="48dp" android:layout_weight="1.2" android:background="#1E293B" android:clickable="true" android:focusable="true" android:gravity="center" android:text="0" android:textColor="#F8FAFC" android:textSize="17sp" />
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+            <TextView android:id="@+id/key1" android:layout_width="0dp" android:layout_height="48dp" android:layout_marginEnd="6dp" android:layout_weight="1" android:background="#1E293B" android:clickable="true" android:focusable="true" android:gravity="center" android:text="1" android:textColor="#F8FAFC" android:textSize="17sp" />
+            <TextView android:id="@+id/key2" android:layout_width="0dp" android:layout_height="48dp" android:layout_marginEnd="6dp" android:layout_weight="1" android:background="#1E293B" android:clickable="true" android:focusable="true" android:gravity="center" android:text="2" android:textColor="#F8FAFC" android:textSize="17sp" />
+            <TextView android:id="@+id/key3" android:layout_width="0dp" android:layout_height="48dp" android:layout_weight="1" android:background="#1E293B" android:clickable="true" android:focusable="true" android:gravity="center" android:text="3" android:textColor="#F8FAFC" android:textSize="17sp" />
+            <TextView android:id="@+id/keySpace" android:layout_width="0dp" android:layout_height="48dp" android:layout_marginStart="6dp" android:layout_weight="1.2" android:background="#162033" android:clickable="true" android:focusable="true" android:gravity="center" android:text="空格" android:textColor="#94A3B8" android:textSize="13sp" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>
