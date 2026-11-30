@@ -10,71 +10,107 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="16dp">
+        android:padding="14dp">
 
-        <!-- 顶部标题与操作栏 -->
+        <!-- 顶部标题 -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:gravity="center_vertical"
             android:orientation="horizontal"
-            android:paddingBottom="12dp">
+            android:paddingBottom="10dp">
 
-            <LinearLayout
+            <TextView
+                android:id="@+id/tvTitle"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:orientation="vertical">
-
-                <TextView
-                    android:id="@+id/tvTitle"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:textColor="#F8FAFC"
-                    android:textSize="20sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:id="@+id/tvSubtitle"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:text="HEX · DEC · OCT · BIN 实时互转"
-                    android:textColor="#94A3B8"
-                    android:textSize="12sp" />
-            </LinearLayout>
+                android:textColor="#F8FAFC"
+                android:textSize="19sp"
+                android:textStyle="bold" />
 
             <TextView
-                android:id="@+id/btnClear"
+                android:id="@+id/tvBaseBadge"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:background="#1E293B"
-                android:clickable="true"
-                android:focusable="true"
-                android:paddingHorizontal="14dp"
-                android:paddingVertical="8dp"
-                android:text="清空"
-                android:textColor="#F87171"
-                android:textSize="13sp"
+                android:paddingHorizontal="10dp"
+                android:paddingVertical="4dp"
+                android:text="输入: DEC 10"
+                android:textColor="#38BDF8"
+                android:textSize="12sp"
                 android:textStyle="bold" />
         </LinearLayout>
 
-        <!-- 状态/提示栏 -->
-        <TextView
-            android:id="@+id/tvStatus"
+        <!-- 进制切换栏 -->
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="12dp"
-            android:background="#162033"
-            android:paddingHorizontal="12dp"
-            android:paddingVertical="8dp"
-            android:text="点击任意进制框开始输入（支持粘贴 0x / 0b / 0o 前缀）"
-            android:textColor="#38BDF8"
-            android:textSize="12sp" />
+            android:layout_marginBottom="10dp"
+            android:orientation="horizontal">
 
-        <!-- 16进制卡片 -->
+            <TextView
+                android:id="@+id/tabHex"
+                android:layout_width="0dp"
+                android:layout_height="36dp"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1"
+                android:background="#1E293B"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:text="HEX 16"
+                android:textColor="#38BDF8"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tabDec"
+                android:layout_width="0dp"
+                android:layout_height="36dp"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1"
+                android:background="#1E293B"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:text="DEC 10"
+                android:textColor="#4ADE80"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tabOct"
+                android:layout_width="0dp"
+                android:layout_height="36dp"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1"
+                android:background="#1E293B"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:text="OCT 08"
+                android:textColor="#FBBF24"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tabBin"
+                android:layout_width="0dp"
+                android:layout_height="36dp"
+                android:layout_weight="1"
+                android:background="#1E293B"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:text="BIN 02"
+                android:textColor="#C084FC"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <!-- 算式输入与结果区 -->
         <LinearLayout
-            android:id="@+id/cardHex"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="10dp"
@@ -82,31 +118,66 @@
             android:orientation="vertical"
             android:padding="12dp">
 
+            <TextView
+                android:id="@+id/tvStatus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="支持 + - * / &amp; | ^ &lt;&lt; &gt;&gt; ( )，算式内可混写 0x / 0b / 0o"
+                android:textColor="#94A3B8"
+                android:textSize="11sp" />
+
+            <HorizontalScrollView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:scrollbars="none">
+
+                <EditText
+                    android:id="@+id/etExpr"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@null"
+                    android:hint="输入算式，例如 1A + 0B101"
+                    android:inputType="textNoSuggestions|textCapCharacters"
+                    android:minWidth="280dp"
+                    android:singleLine="true"
+                    android:textColor="#F8FAFC"
+                    android:textColorHint="#475569"
+                    android:textSize="18sp"
+                    android:typeface="monospace" />
+            </HorizontalScrollView>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginVertical="8dp"
+                android:background="#334155" />
+
+            <!-- 四进制结果展示 -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:gravity="center_vertical"
-                android:orientation="horizontal">
+                android:orientation="horizontal"
+                android:paddingVertical="3dp">
 
                 <TextView
-                    android:layout_width="wrap_content"
+                    android:layout_width="64dp"
                     android:layout_height="wrap_content"
-                    android:background="#0F172A"
-                    android:paddingHorizontal="8dp"
-                    android:paddingVertical="3dp"
-                    android:text="HEX 16"
+                    android:text="HEX"
                     android:textColor="#38BDF8"
                     android:textSize="12sp"
                     android:textStyle="bold" />
 
                 <TextView
+                    android:id="@+id/tvResHex"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="8dp"
                     android:layout_weight="1"
-                    android:text="0-9, A-F"
-                    android:textColor="#64748B"
-                    android:textSize="12sp" />
+                    android:text="0"
+                    android:textColor="#F8FAFC"
+                    android:textSize="15sp"
+                    android:typeface="monospace" />
 
                 <TextView
                     android:id="@+id/btnCopyHex"
@@ -115,70 +186,37 @@
                     android:background="#0F172A"
                     android:clickable="true"
                     android:focusable="true"
-                    android:paddingHorizontal="10dp"
-                    android:paddingVertical="4dp"
+                    android:paddingHorizontal="8dp"
+                    android:paddingVertical="3dp"
                     android:text="复制"
                     android:textColor="#CBD5E1"
-                    android:textSize="12sp" />
+                    android:textSize="11sp" />
             </LinearLayout>
-
-            <HorizontalScrollView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:scrollbars="none">
-
-                <EditText
-                    android:id="@+id/etHex"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:background="@null"
-                    android:hint="0"
-                    android:inputType="textNoSuggestions|textCapCharacters"
-                    android:minWidth="260dp"
-                    android:singleLine="true"
-                    android:textColor="#F8FAFC"
-                    android:textColorHint="#475569"
-                    android:textSize="18sp"
-                    android:typeface="monospace" />
-            </HorizontalScrollView>
-        </LinearLayout>
-
-        <!-- 10进制卡片 -->
-        <LinearLayout
-            android:id="@+id/cardDec"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="10dp"
-            android:background="#1E293B"
-            android:orientation="vertical"
-            android:padding="12dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:gravity="center_vertical"
-                android:orientation="horizontal">
+                android:orientation="horizontal"
+                android:paddingVertical="3dp">
 
                 <TextView
-                    android:layout_width="wrap_content"
+                    android:layout_width="64dp"
                     android:layout_height="wrap_content"
-                    android:background="#0F172A"
-                    android:paddingHorizontal="8dp"
-                    android:paddingVertical="3dp"
-                    android:text="DEC 10"
+                    android:text="DEC"
                     android:textColor="#4ADE80"
                     android:textSize="12sp"
                     android:textStyle="bold" />
 
                 <TextView
+                    android:id="@+id/tvResDec"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="8dp"
                     android:layout_weight="1"
-                    android:text="0-9"
-                    android:textColor="#64748B"
-                    android:textSize="12sp" />
+                    android:text="0"
+                    android:textColor="#F8FAFC"
+                    android:textSize="15sp"
+                    android:typeface="monospace" />
 
                 <TextView
                     android:id="@+id/btnCopyDec"
@@ -187,70 +225,37 @@
                     android:background="#0F172A"
                     android:clickable="true"
                     android:focusable="true"
-                    android:paddingHorizontal="10dp"
-                    android:paddingVertical="4dp"
+                    android:paddingHorizontal="8dp"
+                    android:paddingVertical="3dp"
                     android:text="复制"
                     android:textColor="#CBD5E1"
-                    android:textSize="12sp" />
+                    android:textSize="11sp" />
             </LinearLayout>
-
-            <HorizontalScrollView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:scrollbars="none">
-
-                <EditText
-                    android:id="@+id/etDec"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:background="@null"
-                    android:hint="0"
-                    android:inputType="number"
-                    android:minWidth="260dp"
-                    android:singleLine="true"
-                    android:textColor="#F8FAFC"
-                    android:textColorHint="#475569"
-                    android:textSize="18sp"
-                    android:typeface="monospace" />
-            </HorizontalScrollView>
-        </LinearLayout>
-
-        <!-- 8进制卡片 -->
-        <LinearLayout
-            android:id="@+id/cardOct"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="10dp"
-            android:background="#1E293B"
-            android:orientation="vertical"
-            android:padding="12dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:gravity="center_vertical"
-                android:orientation="horizontal">
+                android:orientation="horizontal"
+                android:paddingVertical="3dp">
 
                 <TextView
-                    android:layout_width="wrap_content"
+                    android:layout_width="64dp"
                     android:layout_height="wrap_content"
-                    android:background="#0F172A"
-                    android:paddingHorizontal="8dp"
-                    android:paddingVertical="3dp"
-                    android:text="OCT 08"
+                    android:text="OCT"
                     android:textColor="#FBBF24"
                     android:textSize="12sp"
                     android:textStyle="bold" />
 
                 <TextView
+                    android:id="@+id/tvResOct"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="8dp"
                     android:layout_weight="1"
-                    android:text="0-7"
-                    android:textColor="#64748B"
-                    android:textSize="12sp" />
+                    android:text="0"
+                    android:textColor="#F8FAFC"
+                    android:textSize="15sp"
+                    android:typeface="monospace" />
 
                 <TextView
                     android:id="@+id/btnCopyOct"
@@ -259,69 +264,43 @@
                     android:background="#0F172A"
                     android:clickable="true"
                     android:focusable="true"
-                    android:paddingHorizontal="10dp"
-                    android:paddingVertical="4dp"
+                    android:paddingHorizontal="8dp"
+                    android:paddingVertical="3dp"
                     android:text="复制"
                     android:textColor="#CBD5E1"
-                    android:textSize="12sp" />
+                    android:textSize="11sp" />
             </LinearLayout>
-
-            <HorizontalScrollView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:scrollbars="none">
-
-                <EditText
-                    android:id="@+id/etOct"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:background="@null"
-                    android:hint="0"
-                    android:inputType="number"
-                    android:minWidth="260dp"
-                    android:singleLine="true"
-                    android:textColor="#F8FAFC"
-                    android:textColorHint="#475569"
-                    android:textSize="18sp"
-                    android:typeface="monospace" />
-            </HorizontalScrollView>
-        </LinearLayout>
-
-        <!-- 2进制卡片 -->
-        <LinearLayout
-            android:id="@+id/cardBin"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="#1E293B"
-            android:orientation="vertical"
-            android:padding="12dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:gravity="center_vertical"
-                android:orientation="horizontal">
+                android:orientation="horizontal"
+                android:paddingVertical="3dp">
 
                 <TextView
-                    android:layout_width="wrap_content"
+                    android:layout_width="64dp"
                     android:layout_height="wrap_content"
-                    android:background="#0F172A"
-                    android:paddingHorizontal="8dp"
-                    android:paddingVertical="3dp"
-                    android:text="BIN 02"
+                    android:text="BIN"
                     android:textColor="#C084FC"
                     android:textSize="12sp"
                     android:textStyle="bold" />
 
-                <TextView
+                <HorizontalScrollView
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="8dp"
                     android:layout_weight="1"
-                    android:text="0, 1（每 4 位自动分组）"
-                    android:textColor="#64748B"
-                    android:textSize="12sp" />
+                    android:scrollbars="none">
+
+                    <TextView
+                        android:id="@+id/tvResBin"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="0"
+                        android:textColor="#F8FAFC"
+                        android:textSize="15sp"
+                        android:typeface="monospace" />
+                </HorizontalScrollView>
 
                 <TextView
                     android:id="@+id/btnCopyBin"
@@ -330,34 +309,313 @@
                     android:background="#0F172A"
                     android:clickable="true"
                     android:focusable="true"
-                    android:paddingHorizontal="10dp"
-                    android:paddingVertical="4dp"
+                    android:paddingHorizontal="8dp"
+                    android:paddingVertical="3dp"
                     android:text="复制"
                     android:textColor="#CBD5E1"
-                    android:textSize="12sp" />
+                    android:textSize="11sp" />
             </LinearLayout>
-
-            <HorizontalScrollView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:scrollbars="none">
-
-                <EditText
-                    android:id="@+id/etBin"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:background="@null"
-                    android:hint="0"
-                    android:inputType="number"
-                    android:minWidth="260dp"
-                    android:singleLine="true"
-                    android:textColor="#F8FAFC"
-                    android:textColorHint="#475569"
-                    android:textSize="18sp"
-                    android:typeface="monospace" />
-            </HorizontalScrollView>
         </LinearLayout>
 
-    </LinearLayout>
-</ScrollView>
+        <!-- 快捷运算键 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/keyClear"
+                android:layout_width="0dp"
+                android:layout_height="44dp"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1"
+                android:background="#331D24"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:text="AC"
+                android:textColor="#F87171"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/keyBack"
+                android:layout_width="0dp"
+                android:layout_height="44dp"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1"
+                android:background="#1E293B"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:text="DEL"
+                android:textColor="#E2E8F0"
+                android:textSize="14sp" />
+
+            <TextView
+                android:id="@+id/keyLparen"
+                android:layout_width="0dp"
+                android:layout_height="44dp"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1"
+                android:background="#1E293B"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:text="("
+                android:textColor="#38BDF8"
+                android:textSize="16sp" />
+
+            <TextView
+                android:id="@+id/keyRparen"
+                android:layout_width="0dp"
+                android:layout_height="44dp"
+                android:layout_weight="1"
+                android:background="#1E293B"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:text=")"
+                android:textColor="#38BDF8"
+                android:textSize="16sp" />
+        </LinearLayout>
+
+        <!-- 算术与位运算键 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/keyPlus"
+                android:layout_width="0dp"
+                android:layout_height="44dp"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1"
+                android:background="#162033"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:text="+"
+                android:textColor="#4ADE80"
+                android:textSize="17sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/keyMinus"
+                android:layout_width="0dp"
+                android:layout_height="44dp"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1"
+                android:background="#162033"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:text="-"
+                android:textColor="#4ADE80"
+                android:textSize="17sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/keyMul"
+                android:layout_width="0dp"
+                android:layout_height="44dp"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1"
+                android:background="#162033"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:text="*"
+                android:textColor="#4ADE80"
+                android:textSize="17sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/keyDiv"
+                android:layout_width="0dp"
+                android:layout_height="44dp"
+                android:layout_weight="1"
+                android:background="#162033"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:text="/"
+                android:textColor="#4ADE80"
+                android:textSize="17sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="10dp"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/keyAnd"
+                android:layout_width="0dp"
+                android:layout_height="42dp"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1"
+                android:background="#162033"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:text="&amp;"
+                android:textColor="#C084FC"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/keyOr"
+                android:layout_width="0dp"
+                android:layout_height="42dp"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1"
+                android:background="#162033"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:text="|"
+                android:textColor="#C084FC"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/keyXor"
+                android:layout_width="0dp"
+                android:layout_height="42dp"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1"
+                android:background="#162033"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:text="^"
+                android:textColor="#C084FC"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/keyShl"
+                android:layout_width="0dp"
+                android:layout_height="42dp"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1"
+                android:background="#162033"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:text="&lt;&lt;"
+                android:textColor="#FBBF24"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/keyShr"
+                android:layout_width="0dp"
+                android:layout_height="42dp"
+                android:layout_weight="1"
+                android:background="#162033"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:text="&gt;&gt;"
+                android:textColor="#FBBF24"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <!-- 十六进制字母键 + 等于键 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/keyA"
+                android:layout_width="0dp"
+                android:layout_height="44dp"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1"
+                android:background="#1E293B"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:text="A"
+                android:textColor="#38BDF8"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/keyB"
+                android:layout_width="0dp"
+                android:layout_height="44dp"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1"
+                android:background="#1E293B"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:text="B"
+                android:textColor="#38BDF8"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/keyC"
+                android:layout_width="0dp"
+                android:layout_height="44dp"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1"
+                android:background="#1E293B"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:text="C"
+                android:textColor="#38BDF8"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/keyD"
+                android:layout_width="0dp"
+                android:layout_height="44dp"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1"
+                android:background="#1E293B"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:text="D"
+                android:textColor="#38BDF8"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/keyE"
+                android:layout_width="0dp"
+                android:layout_height="44dp"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1"
+                android:background="#1E293B"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:text="E"
+                android:textColor="#38BDF8"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/keyF"
+                android:layout_width="0dp"
+                android:layout_height="44dp"
+                android:layout_weight="1"
+                android:background="#1E293B"
+                android:clickable="true"
+                android:focusable="true"
